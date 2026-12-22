@@ -13,12 +13,8 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // Dark mode default; persisted toggle
-  const saved = localStorage.getItem("ds-portfolio-theme");
-  if (saved === "light") {
-    root.removeAttribute("data-theme");
-    themeToggle.textContent = "🌙";
-  } else {
+  // Light default for crisp professional look; persisted toggle
+  if (localStorage.getItem("bk-portfolio-theme") === "dark") {
     root.setAttribute("data-theme", "dark");
     themeToggle.textContent = "☀️";
   }
@@ -27,11 +23,11 @@
     const isDark = root.getAttribute("data-theme") === "dark";
     if (isDark) {
       root.removeAttribute("data-theme");
-      localStorage.setItem("ds-portfolio-theme", "light");
+      localStorage.setItem("bk-portfolio-theme", "light");
       themeToggle.textContent = "🌙";
     } else {
       root.setAttribute("data-theme", "dark");
-      localStorage.setItem("ds-portfolio-theme", "dark");
+      localStorage.setItem("bk-portfolio-theme", "dark");
       themeToggle.textContent = "☀️";
     }
   });
@@ -67,18 +63,18 @@
 
     if (!name || !email || !message) {
       formStatus.className = "form-status error";
-      formStatus.textContent = "Please fill in your name, email, and message.";
+      formStatus.textContent = "Please complete all fields before submitting.";
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       formStatus.className = "form-status error";
-      formStatus.textContent = "Please enter a valid email address.";
+      formStatus.textContent = "Please provide a valid email address.";
       return;
     }
 
     formStatus.className = "form-status";
-    formStatus.textContent = `Thanks, ${name}! (Demo validation — link Formspree or mailto for live emails.)`;
+    formStatus.textContent = `Thank you, ${name}. Demo validation succeeded (connect Formspree or mailto for live delivery).`;
     contactForm.reset();
   });
 })();
